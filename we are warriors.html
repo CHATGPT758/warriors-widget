@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+body{
+margin:0;
+background:#0f0f0f;
+font-family:Arial;
+color:white;
+}
+
+.container{
+padding:10px;
+max-width:260px;
+}
+
+.title{
+font-size:16px;
+font-weight:bold;
+margin-bottom:10px;
+text-align:center;
+}
+
+.member{
+display:flex;
+align-items:center;
+background:#1c1c1c;
+padding:8px;
+margin-bottom:8px;
+border-radius:10px;
+}
+
+.member img{
+width:36px;
+height:36px;
+border-radius:50%;
+margin-right:8px;
+}
+
+.username{
+font-size:14px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">🔥 Newest Warriors</div>
+
+<div id="members">Loading...</div>
+
+</div>
+
+<script>
+
+async function loadMembers(){
+
+let res = await fetch("https://api.chess.com/pub/club/we-are-warriors/members")
+let data = await res.json()
+
+let newest = data.weekly.slice(0,6)
+
+let html = ""
+
+for(let player of newest){
+
+html += `
+<div class="member">
+<img src="https://images.chesscomfiles.com/uploads/v1/user/${player.username}/avatar.jpg">
+<div class="username">@${player.username}</div>
+</div>
+`
+
+}
+
+document.getElementById("members").innerHTML = html
+
+}
+
+loadMembers()
+
+</script>
+
+</body>
+</html>
